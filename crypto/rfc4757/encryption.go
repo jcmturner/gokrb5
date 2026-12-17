@@ -76,9 +76,8 @@ func DecryptMessage(key, data []byte, usage uint32, export bool, e etype.EType) 
 	if !VerifyIntegrity(k2, pt, data, e) {
 		return []byte{}, errors.New("integrity checksum incorrect")
 	}
-	if len(pt) < e.GetConfounderByteSize() {
-		return []byte{}, errors.New("decrypted data too short to contain a confounder")
-	}
+	// RC4 is a stream cipher: len(pt) == len(ct) >= the confounder size,
+	// guaranteed by the length check above.
 	return pt[e.GetConfounderByteSize():], nil
 }
 
