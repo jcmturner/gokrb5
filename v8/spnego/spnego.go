@@ -74,7 +74,8 @@ func (s *SPNEGO) AcceptSecContext(ct gssapi.ContextToken) (bool, context.Context
 	}
 	t.settings = s.serviceSettings
 	var oid asn1.ObjectIdentifier
-	if t.Init {
+	// mechTypes is client supplied and may be empty
+	if t.Init && len(t.NegTokenInit.MechTypes) > 0 {
 		oid = t.NegTokenInit.MechTypes[0]
 	}
 	if t.Resp {
