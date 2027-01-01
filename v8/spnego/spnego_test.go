@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/jcmturner/gofork/encoding/asn1"
+	"github.com/jcmturner/gokrb5/v8/gssapi"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -103,4 +104,11 @@ func TestMarshal_SPNEGO_RespTarg(t *testing.T) {
 		t.Fatalf("Error marshalling SPNEGO containing NegTokenResp: %v", err)
 	}
 	assert.Equal(t, b, mb, "Marshaled bytes not as expected")
+}
+
+func TestAcceptSecContext_EmptyMechTypes(t *testing.T) {
+	t.Parallel()
+	ok, _, status := SPNEGOService(nil).AcceptSecContext(&SPNEGOToken{Init: true})
+	assert.False(t, ok)
+	assert.Equal(t, gssapi.StatusDefectiveToken, status.Code)
 }
